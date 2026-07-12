@@ -46,8 +46,8 @@ jobs:
 
       - name: ファイルを転送する
         run: |
-          rsync -av dist --delete \
-            . ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:/opt/apps/mock-sample/
+          rsync -avz --delete \
+            dist nginx student-server compose.yaml ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:/opt/apps/mock-sample/
 
       - name: デプロイ
         run: |
