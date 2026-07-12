@@ -1,0 +1,72 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.page {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+  background: color('background');
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: color('surface-container-lowest');
+  border: 1px solid rgba(195, 198, 215, 0.4);
+  border-radius: $radius-md;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.head {
+  padding: $space-8 $space-8 $space-6;
+  text-align: center;
+  border-bottom: 1px solid color('surface-container');
+}
+
+.headTitle {
+  @include body-sm;
+  color: color('slate-gray');
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding: $space-8;
+}
+
+.alert {
+  @include body-sm;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  border-radius: $radius;
+  background: color('error-container');
+  color: color('on-error-container');
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
+.foot {
+  @include body-sm;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  text-align: left;
+  padding: $space-4 $space-8;
+  background: color('surface-container-low');
+  border-top: 1px solid rgba(195, 198, 215, 0.4);
+  color: color('slate-gray');
+}
+
+.footIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,83 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.stepper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: $space-8;
+}
+
+.track,
+.progress {
+  position: absolute;
+  top: 16px;
+  height: 4px;
+  border-radius: $radius-full;
+}
+
+.track {
+  left: 0;
+  width: 100%;
+  background: color('surface-container-highest');
+}
+
+.progress {
+  left: 0;
+  background: color('trust-blue');
+  transition: width 0.3s ease;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  background: color('surface');
+  padding: 0 $space-2;
+}
+
+.circle {
+  @include label-md;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
+.active {
+  background: color('trust-blue');
+  color: #fff;
+}
+
+.done {
+  background: color('success-teal');
+  color: #fff;
+}
+
+.todo {
+  background: color('surface-container-highest');
+  color: color('slate-gray');
+}
+
+.label {
+  @include label-sm;
+}
+
+.labelOn {
+  color: color('trust-blue');
+}
+
+.labelTodo {
+  color: color('slate-gray');
+}

@@ -1,0 +1,172 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.wrapper {
+  max-width: $container-max;
+  margin: 0 auto;
+}
+
+// ---- 検索フィルター ----
+.filterCard {
+  @include surface-card;
+  padding: $space-6;
+  margin-bottom: $space-6;
+}
+
+.filterTitle {
+  @include label-md;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: color('on-background');
+  margin-bottom: $space-4;
+}
+
+.filterIcon {
+  color: color('slate-gray');
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.filterActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-3;
+  margin-top: $space-6;
+}
+
+// ---- テーブル ----
+.tableCard {
+  @include surface-card;
+  overflow: hidden;
+}
+
+.tableHead {
+  padding: $space-4;
+  border-bottom: 1px solid color('outline-variant');
+  background: color('surface-bright');
+}
+
+.tableCount {
+  @include label-md;
+  color: color('on-surface-variant');
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  text-align: left;
+
+  thead tr {
+    background: color('surface-container-low');
+    border-bottom: 1px solid color('outline-variant');
+  }
+
+  th {
+    @include label-sm;
+    padding: $space-4;
+    color: color('slate-gray');
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid color('outline-variant');
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  td {
+    padding: $space-4;
+    white-space: nowrap;
+  }
+}
+
+.row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: color('surface-container-high');
+    outline: none;
+  }
+}
+
+.cellName {
+  @include body-md;
+  color: color('on-background');
+}
+
+.cellSub {
+  @include body-sm;
+  color: color('slate-gray');
+}
+
+.cellCode {
+  font-family: $font-mono;
+  font-size: 13px;
+  color: color('slate-gray');
+}
+
+.cellArrow {
+  width: 40px;
+  text-align: right;
+  color: color('outline');
+}
+
+// ---- 空状態 ----
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-16 $space-4;
+  color: color('slate-gray');
+
+  p {
+    @include body-md;
+  }
+}
+
+.emptyIcon {
+  font-size: 48px;
+  color: color('outline-variant');
+}
+
+// ---- フッター ----
+.tableFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-4;
+  padding: $space-4;
+  border-top: 1px solid color('outline-variant');
+  background: color('surface-bright');
+
+  @include md {
+    justify-content: space-between;
+  }
+}
+
+.footInfo {
+  @include label-sm;
+  display: none;
+  color: color('slate-gray');
+
+  @include md {
+    display: block;
+  }
+}

@@ -1,0 +1,60 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+}
+
+.arrow {
+  display: flex;
+  padding: $space-2;
+  border-radius: $radius;
+  color: color('slate-gray');
+  transition: background-color 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background: color('surface-container-high');
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.page {
+  @include label-sm;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius;
+  color: color('slate-gray');
+  transition: background-color 0.18s ease;
+
+  &:hover {
+    background: color('surface-container-high');
+  }
+}
+
+.active {
+  background: color('trust-blue');
+  color: color('on-primary');
+
+  &:hover {
+    background: color('trust-blue');
+  }
+}
+
+.gap {
+  @include label-sm;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: color('slate-gray');
+}

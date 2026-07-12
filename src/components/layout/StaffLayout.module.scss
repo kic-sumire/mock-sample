@@ -1,0 +1,160 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: color('background');
+}
+
+// ---- サイドバー ----
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  background: color('surface-container-low');
+  border-right: 1px solid color('outline-variant');
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+
+  @include md {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: none;
+    flex-shrink: 0;
+  }
+}
+
+.sidebarOpen {
+  transform: translateX(0);
+}
+
+.sidebarHead {
+  padding: $space-6;
+  background: color('surface-container');
+  border-bottom: 1px solid color('outline-variant');
+}
+
+.logo {
+  @include headline-sm;
+  color: color('primary');
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-4 0;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+}
+
+.navLink {
+  @include label-md;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin: 0 $space-2;
+  padding: $space-3 $space-4;
+  border-radius: $radius;
+  color: color('on-surface-variant');
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    background: color('surface-container-highest');
+    color: color('primary');
+  }
+}
+
+.navLinkActive {
+  background: color('primary-container');
+  color: color('on-primary-container');
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background: color('primary-container');
+    color: color('on-primary-container');
+  }
+}
+
+.sidebarFoot {
+  padding: $space-4;
+  border-top: 1px solid color('outline-variant');
+}
+
+.logout {
+  @include label-md;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border-radius: $radius;
+  color: color('on-surface-variant');
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    background: color('surface-container-highest');
+    color: color('error-crimson');
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(25, 28, 30, 0.4);
+
+  @include md {
+    display: none;
+  }
+}
+
+// ---- メイン ----
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  height: 64px;
+  padding: 0 $gutter-mobile;
+  background: color('surface');
+  border-bottom: 1px solid color('outline-variant');
+
+  @include md {
+    display: none;
+  }
+}
+
+.menuButton {
+  display: flex;
+  color: color('on-surface-variant');
+  font-size: 24px;
+}
+
+.topbarTitle {
+  @include headline-sm;
+  color: color('trust-blue');
+}
+
+.content {
+  flex: 1;
+  padding: $gutter-mobile;
+
+  @include md {
+    padding: $gutter-desktop;
+  }
+}

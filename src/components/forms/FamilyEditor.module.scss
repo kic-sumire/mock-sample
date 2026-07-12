@@ -1,0 +1,127 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.empty {
+  @include body-sm;
+  color: color('slate-gray');
+  padding: $space-4;
+  background: color('surface-container-low');
+  border-radius: $radius;
+  border: 1px dashed color('outline-variant');
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.card {
+  @include surface-card;
+  position: relative;
+  padding: $space-6;
+}
+
+.removeButton {
+  position: absolute;
+  top: $space-4;
+  right: $space-4;
+  display: flex;
+  padding: $space-2;
+  border-radius: $radius-full;
+  color: color('slate-gray');
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    color: color('error-crimson');
+    background: color('error-container');
+  }
+}
+
+.cardTitle {
+  @include label-md;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: color('trust-blue');
+  margin-bottom: $space-4;
+}
+
+.badge {
+  @include label-sm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-full;
+  background: color('primary-fixed');
+  color: color('trust-blue');
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include md {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nameGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.groupLabel {
+  @include label-md;
+  color: color('on-surface');
+}
+
+.required {
+  color: color('error-crimson');
+  margin-left: $space-1;
+}
+
+.nameRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+}
+
+.addButton {
+  @include label-md;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-4;
+  border: 2px dashed color('trust-blue');
+  border-radius: $radius-md;
+  color: color('trust-blue');
+  transition: background-color 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background: color('primary-fixed');
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: color('outline-variant');
+    color: color('slate-gray');
+  }
+}
+
+.limit {
+  @include body-sm;
+}

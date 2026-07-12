@@ -1,0 +1,99 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.card {
+  @include surface-card;
+  position: relative;
+  padding: $space-6;
+  margin-bottom: $space-12;
+  overflow: hidden;
+
+  @include md {
+    padding: $space-8;
+  }
+}
+
+.accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: color('success-teal');
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-6;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid color('outline-variant');
+}
+
+.headIcon {
+  color: color('success-teal');
+  font-size: 24px;
+}
+
+.title {
+  @include headline-sm;
+  color: color('on-surface');
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-1;
+  padding: $space-4 0;
+  border-bottom: 1px solid color('surface-container');
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  @include md {
+    grid-template-columns: 180px 1fr;
+    gap: $space-4;
+    align-items: baseline;
+  }
+}
+
+.term {
+  @include label-md;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: color('slate-gray');
+}
+
+.termIcon {
+  font-size: 20px;
+  color: color('success-teal');
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.value {
+  @include body-md;
+  color: color('on-surface');
+}
+
+.note {
+  @include body-sm;
+  color: color('slate-gray');
+}

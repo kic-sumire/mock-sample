@@ -1,0 +1,281 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// ---- ヒーロー ----
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  margin-bottom: $space-12;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  background: #eaf6ff;
+
+  @include md {
+    min-height: 320px;
+  }
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: $space-2;
+  padding: $space-8;
+  background: linear-gradient(
+    to top,
+    rgba(74, 46, 24, 0.68),
+    rgba(74, 46, 24, 0.15) 40%,
+    transparent 60%
+  );
+
+  @include md {
+    padding: $space-12;
+  }
+}
+
+.heroTitle {
+  @include headline-lg-mobile;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  @include md {
+    @include headline-lg;
+    color: #fff;
+  }
+}
+
+// ---- コンテナ ----
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.alert {
+  @include body-md;
+  background: color('error-container');
+  color: color('on-error-container');
+  border: 1px solid color('error-crimson');
+  border-radius: $radius;
+  padding: $space-4;
+  margin-bottom: $space-6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+// ---- カード ----
+.card {
+  @include surface-card;
+  position: relative;
+  padding: $space-6;
+  overflow: hidden;
+
+  @include md {
+    padding: $space-8;
+  }
+}
+
+.cardAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: color('trust-blue');
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-bottom: $space-6;
+}
+
+.cardHeadIcon {
+  color: color('trust-blue');
+  font-size: 24px;
+}
+
+.cardTitle {
+  @include headline-sm;
+  color: color('on-surface');
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+// ---- アクション ----
+.actions {
+  display: flex;
+  justify-content: center;
+  padding-top: $space-8;
+  border-top: 1px solid color('outline-variant');
+}
+
+.actionsSplit {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: $space-4;
+  padding-top: $space-8;
+  border-top: 1px solid color('outline-variant');
+
+  @include md {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+// ---- 確認ステップ ----
+.confirmLead {
+  @include body-md;
+  color: color('on-surface-variant');
+  margin-bottom: $space-6;
+}
+
+.defList {
+  display: flex;
+  flex-direction: column;
+}
+
+.defRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-1;
+  padding: $space-4 0;
+  border-bottom: 1px solid color('outline-variant');
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @include md {
+    grid-template-columns: 160px 1fr;
+    gap: $space-4;
+    align-items: baseline;
+  }
+
+  dt {
+    @include label-md;
+    color: color('slate-gray');
+  }
+
+  dd {
+    @include body-md;
+    color: color('on-surface');
+    word-break: break-all;
+  }
+}
+
+.confirmEmpty {
+  @include body-sm;
+  color: color('slate-gray');
+  padding: $space-4;
+  background: color('surface-container-low');
+  border-radius: $radius;
+}
+
+.familyConfirmList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.familyConfirmCard {
+  @include surface-card;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4 $space-6;
+  box-shadow: none;
+}
+
+.familyBadge {
+  @include label-sm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: $radius-full;
+  background: color('primary-fixed');
+  color: color('trust-blue');
+}
+
+.familyName {
+  @include body-md;
+  flex: 1;
+  color: color('on-surface');
+}
+
+.familyRel {
+  @include label-sm;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  background: color('tertiary-fixed');
+  color: color('on-tertiary-fixed-variant');
+}
+
+// ---- 完了ステップ ----
+.complete {
+  @include surface-card;
+  text-align: center;
+  padding: $space-12 $space-6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+
+  @include md {
+    padding: $space-16 $space-12;
+  }
+}
+
+.completeIcon {
+  color: color('success-teal');
+
+  .material-symbols-outlined {
+    font-size: 72px;
+  }
+}
+
+.completeTitle {
+  @include headline-md;
+  color: color('on-surface');
+}
+
+.completeLead {
+  @include body-md;
+  color: color('on-surface-variant');
+}
+
+.completeNote {
+  @include body-sm;
+  color: color('slate-gray');
+  max-width: 420px;
+}

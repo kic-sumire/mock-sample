@@ -1,0 +1,7 @@
+# ビルドスクリプトの実行を許可する依存（vite/esbuild のネイティブバイナリ取得に必要）
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+
+# スクリプト実行前の依存検証を無効化（環境差異で誤検知するのを防ぐ）
+verifyDepsBeforeRun: false

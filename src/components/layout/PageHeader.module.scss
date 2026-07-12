@@ -1,0 +1,37 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  @include md {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.title {
+  @include headline-lg-mobile;
+  color: color('on-background');
+
+  @include md {
+    @include headline-lg;
+    color: color('on-background');
+  }
+}
+
+.subtitle {
+  @include body-md;
+  color: color('on-surface-variant');
+  margin-top: $space-1;
+}
+
+.actions {
+  display: flex;
+  gap: $space-3;
+  flex-shrink: 0;
+}

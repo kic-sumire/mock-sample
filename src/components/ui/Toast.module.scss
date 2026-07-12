@@ -1,0 +1,66 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.viewport {
+  position: fixed;
+  top: $space-6;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: max-content;
+  max-width: calc(100vw - #{$space-8});
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  background: color('inverse-surface');
+  color: color('inverse-on-surface');
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+  animation: slide-in 0.25s ease;
+}
+
+.icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.success .icon {
+  color: color('tertiary-fixed-dim');
+}
+
+.error .icon {
+  color: color('error-container');
+}
+
+.message {
+  @include body-sm;
+}
+
+.close {
+  display: flex;
+  color: color('inverse-on-surface');
+  opacity: 0.7;
+  margin-left: $space-2;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}

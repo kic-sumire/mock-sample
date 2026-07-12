@@ -1,0 +1,55 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 28, 30, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-4;
+  z-index: 100;
+  animation: fade 0.15s ease;
+}
+
+.dialog {
+  background: color('surface-container-lowest');
+  border-radius: $radius-lg;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 440px;
+  padding: $space-8;
+  animation: pop 0.15s ease;
+}
+
+.title {
+  @include headline-sm;
+  color: color('on-surface');
+  margin-bottom: $space-4;
+}
+
+.body {
+  @include body-md;
+  color: color('on-surface-variant');
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-3;
+  margin-top: $space-8;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
