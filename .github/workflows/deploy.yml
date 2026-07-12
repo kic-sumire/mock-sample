@@ -1,0 +1,60 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: cloudflared のインストール
+        run: |
+          curl -L --output cloudflared.deb \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+          sudo dpkg -i cloudflared.deb
+
+      - name: SSH の設定
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          cat >> ~/.ssh/config << EOF
+          Host ${{ vars.SSH_HOST }}
+            ProxyCommand cloudflared access ssh --hostname %h
+            StrictHostKeyChecking no
+          EOF
+
+      - name: pnpm のセットアップ
+        uses: pnpm/action-setup@v6
+
+      - name: Node.js のセットアップ
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: ビルド
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: ファイルを転送する
+        run: |
+          rsync -av dist --delete \
+            . ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:/opt/apps/mock-sample/
+
+      - name: デプロイ
+        run: |
+          ssh ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }} bash -s <<'EOF'
+          set -e
+          cd /opt/apps/mock-sample
+          sudo docker compose up --build -d
+          sudo cp student-server/mock-sample.conf /etc/nginx/conf.d/mock-sample.conf
+          sudo nginx -t && sudo systemctl reload nginx
+          EOF
