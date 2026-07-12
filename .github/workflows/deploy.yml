@@ -32,6 +32,8 @@ jobs:
 
       - name: pnpm のセットアップ
         uses: pnpm/action-setup@v6
+        with:
+          version: 11
 
       - name: Node.js のセットアップ
         uses: actions/setup-node@v6
