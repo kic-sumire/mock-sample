@@ -2,6 +2,7 @@
   "name": "event-registration-mock",
   "private": true,
   "version": "0.1.0",
+  "packageManager": "pnpm@11.12.0",
   "type": "module",
   "description": "子ども向けイベント申し込みシステム モック（静的フロントエンドのみ）",
   "scripts": {
